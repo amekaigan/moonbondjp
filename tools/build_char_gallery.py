@@ -83,6 +83,10 @@ h2 small{{font-family:Georgia,serif;font-size:17px;color:var(--ink2);font-weight
 .q{{margin:0;background:#fbf3d9;border-radius:14px;padding:10px 12px;font-weight:700}}.q small{{display:block;font-weight:400;color:var(--ink2);font-size:14.5px}}
 dl{{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px}}dt{{color:var(--shu);font-weight:700}}dd{{margin:0}}
 .note{{margin:0;font-weight:700;color:#17513a}}.dl{{font-size:15px;font-weight:700;color:var(--shu)}}
+.lb{{position:fixed;inset:0;background:rgba(10,18,40,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:9}}
+.lb.on{{display:flex}}.lb img{{max-width:100%;max-height:75vh;border-radius:10px;background:#efe6cf}}
+.lb p{{margin:0;color:#e7ecf6;font-size:15px;text-align:center}}
+.lb button{{border:0;border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;padding:10px 28px}}
 .sheet{{width:100%;height:auto;border-radius:10px;background:#efe6cf}}
 details{{background:#ebe2cc;border-radius:12px;padding:10px 12px}}summary{{font-weight:700;cursor:pointer}}
 pre{{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;margin:8px 0}}
@@ -91,7 +95,9 @@ pre{{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;m
 <p>各カードの「ChatGPTへの指示文」で、表情4種の設定シートを描いてもらえます。</p>
 <ol><li>ChatGPTで新しいチャットを開く</li><li>1枚目にそのキャラの絵（moonbondjp.win/art/chars/〇〇.webp）、2枚目にきららの設定シートを添付</li><li>指示文をコピーして送る</li></ol></header>
 <main class="g">{cards}</main>
-<script>document.querySelectorAll('.cp').forEach(function(b){{b.addEventListener('click',function(){{var t=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{b.textContent='コピーしました'}},function(){{var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました。長押しでコピー'}});setTimeout(function(){{b.textContent='コピーする'}},2500);}});}});</script>
+<div class="lb" id="lb"><img id="lbi" alt=""><p>画像を長押しして「写真に保存」</p><button type="button" id="lbc">閉じる</button></div>
+<script>(function(){{var lb=document.getElementById('lb'),im=document.getElementById('lbi');document.querySelectorAll('.dl').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();im.src=a.getAttribute('href');lb.classList.add('on');}});}});function cl(){{lb.classList.remove('on');im.removeAttribute('src');}}document.getElementById('lbc').addEventListener('click',cl);lb.addEventListener('click',function(ev){{if(ev.target===lb)cl();}});}})();
+document.querySelectorAll('.cp').forEach(function(b){{b.addEventListener('click',function(){{var t=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{b.textContent='コピーしました'}},function(){{var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました。長押しでコピー'}});setTimeout(function(){{b.textContent='コピーする'}},2500);}});}});</script>
 </body></html>'''
 (OUT / 'index.html').write_text(page, encoding='utf-8')
 print('ok')
