@@ -9,7 +9,12 @@ OUT = pathlib.Path('/home/claude/chargal'); (OUT / 'img').mkdir(parents=True, ex
 s = (ROOT / 'public/full/index.html').read_text(encoding='utf-8')
 i = s.find('var M = ['); j = s.find('\n];', i)
 M = [re.match(r"\['(.)','([^']*)','([^']*)','([^']*)'", l).groups() for l in s[i:j].split('\n')[1:]]
-shutil.copy(ROOT / 'art-src/sheets/star-v3.png', OUT / 'img/kirara-sheet.png')
+from PIL import Image
+def sheet_webp(src, name):
+    im = Image.open(src).convert('RGB'); im.thumbnail((1000, 1000))
+    im.save(OUT / f'img/{name}.webp', 'WEBP', quality=72, method=6)
+    return im.size
+KW, KH = sheet_webp(ROOT / 'art-src/sheets/star-v3.png', 'kirara-sheet')
 e = html.escape
 
 STYLE = """【画風】2枚目の見本と同じにする
@@ -44,14 +49,14 @@ for k, c in enumerate(CHARS):
     m = M[k]
     if c['slug'] == 'star':
         pr = FIX_STAR
-        extra = '<p class="note">設定シートはほぼ完成。今のチャットで、これを送るだけです。</p><img class="sheet" src="img/kirara-sheet.png" alt="きららの設定シート">'
+        extra = f'<p class="note">設定シートはほぼ完成。今のチャットで、これを送るだけです。</p><img class="sheet" src="img/kirara-sheet.webp" width="{KW}" height="{KH}" loading="lazy" decoding="async" alt="きららの設定シート">'
     else:
         pr = prompt(c); extra = ''
         sh = ROOT / f"art-src/sheets/{c['slug']}.png"
         if sh.exists():
-            shutil.copy(sh, OUT / f"img/{c['slug']}-sheet.png")
-            extra = f'<p class="note">設定シート完成</p><img class="sheet" src="img/{c["slug"]}-sheet.png" alt="{e(c["name"][1])}の設定シート">'
-    cards += f'''<article class="c" id="{c['slug']}"><img src="img/{c['slug']}.webp" alt="{e(c['name'][1])}" loading="lazy">
+            sw, shh = sheet_webp(sh, f"{c['slug']}-sheet")
+            extra = f'<p class="note">設定シート完成</p><img class="sheet" src="img/{c["slug"]}-sheet.webp" width="{sw}" height="{shh}" loading="lazy" decoding="async" alt="{e(c["name"][1])}の設定シート">'
+    cards += f'''<article class="c" id="{c['slug']}"><img src="img/{c['slug']}.webp" width="640" height="512" alt="{e(c['name'][1])}" loading="lazy" decoding="async">
 <div class="b"><p class="sh"><span class="kj">{m[0]}</span>{m[0]}宿 · {e(m[2])}</p>
 <h2>{e(c['name'][1])}<small>{e(c['name'][0])}</small></h2>
 <ul class="t">{''.join(f'<li>{e(t[1])}</li>' for t in c['traits'])}</ul>
@@ -76,7 +81,7 @@ h2 small{{font-family:Georgia,serif;font-size:17px;color:var(--ink2);font-weight
 .t{{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}}.t li{{background:var(--night);color:var(--paper);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700}}
 .q{{margin:0;background:#fbf3d9;border-radius:14px;padding:10px 12px;font-weight:700}}.q small{{display:block;font-weight:400;color:var(--ink2);font-size:14.5px}}
 dl{{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px}}dt{{color:var(--shu);font-weight:700}}dd{{margin:0}}
-.note{{margin:0;font-weight:700;color:#17513a}}.sheet{{width:100%;border-radius:10px}}
+.note{{margin:0;font-weight:700;color:#17513a}}.sheet{{width:100%;height:auto;border-radius:10px;background:#efe6cf}}
 details{{background:#ebe2cc;border-radius:12px;padding:10px 12px}}summary{{font-weight:700;cursor:pointer}}
 pre{{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;margin:8px 0}}
 .cp{{width:100%;border:0;border-radius:10px;background:var(--shu);color:#fff6ea;font:inherit;font-weight:700;padding:10px}}
