@@ -33,7 +33,7 @@ CHARS = [
       line=("If there's no road, I'll make one!", "道がないなら、作ればいい！"),
       likes=("Winding roads and big skies", "どこまでも続く道と、広い空"),
       spirit=("Chattatsu", "茶っ龍（ちゃったつ）", "a little blue dragon", "小さな青い竜"),
-      look="10代半ば。赤いくせ毛、日焼けした肌。朱色に鱗柄の着物（裾短め）、紺の帯。"),
+      look="10代半ば。肩くらいの赤いくせ毛。朱色に三角の鱗柄の着物（ひざ下丈）、紺の大きな帯。茶っ龍は角のある小さな青い竜で、紺のリボンの尾。"),
  dict(slug="well", name=("Shizuku", "しずく"),
       traits=[("Clear-headed", "冷静"), ("Thoughtful", "思慮深い"), ("Calm", "落ち着いている")],
       line=("Let's think it through, slowly.", "ゆっくり考えてみよう。"),
