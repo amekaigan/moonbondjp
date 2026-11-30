@@ -34,7 +34,7 @@ STYLE = """【画風】2枚目の見本と同じにする
 def prompt(c):
     age, face, poses = SHEET[c['slug']]
     t = '、'.join(x[1] for x in c['traits'])
-    return (f"1枚目の絵の女の子「{c['name'][1]}」の、キャラクター設定シートを描いてください。2枚目（別の子の設定シート）を、画風と並べ方の見本にします。2枚目の子の顔・服・ポーズと、相棒の星（ピカ）は、絶対にまねしないでください。\n\n"
+    return (f"1枚目の絵の女の子「{c['name'][1]}」の、キャラクター設定シートを描いてください。2枚目（別の子の設定シート）を、画風と並べ方の見本にします。2枚目の子の顔・服・ポーズ・相棒・持ち物は、絶対にまねしないでください。\n\n"
             f"{STYLE}\n\n"
             f"【見た目】1枚目の絵とまったく同じにする\n・{c['look']}\n・相棒「{c['spirit'][1]}」：{c['spirit'][3]}。帯と同じ布でできていて、リボンの尾がある\n\n"
             f"【性格】{age}。{t}。口ぐせは「{c['line'][1]}」\n"
@@ -50,13 +50,13 @@ for k, c in enumerate(CHARS):
     m = M[k]
     if c['slug'] == 'star':
         pr = FIX_STAR
-        extra = f'<p class="note">設定シートはほぼ完成。今のチャットで、これを送るだけです。</p><img class="sheet" src="img/kirara-sheet.webp" width="{KW}" height="{KH}" loading="lazy" decoding="async" alt="きららの設定シート"><a class="dl" href="img/kirara-sheet.png">ChatGPTに添付する用（元の大きさ）を開く</a>'
+        extra = f'<p class="note">設定シートはほぼ完成。今のチャットで、これを送るだけです。</p><img class="sheet" src="img/kirara-sheet.webp" width="{KW}" height="{KH}" loading="lazy" decoding="async" alt="きららの設定シート"><a class="dl" href="img/kirara-sheet.png">元の大きさで開く</a>'
     else:
         pr = prompt(c); extra = ''
         sh = ROOT / f"art-src/sheets/{c['slug']}.png"
         if sh.exists():
             sw, shh = sheet_webp(sh, f"{c['slug']}-sheet")
-            extra = f'<p class="note">設定シート完成</p><img class="sheet" src="img/{c["slug"]}-sheet.webp" width="{sw}" height="{shh}" loading="lazy" decoding="async" alt="{e(c["name"][1])}の設定シート"><a class="dl" href="img/{c["slug"]}-sheet.png">元の大きさで開く</a>'
+            extra = f'<p class="note">設定シート完成</p><img class="sheet" src="img/{c["slug"]}-sheet.webp" width="{sw}" height="{shh}" loading="lazy" decoding="async" alt="{e(c["name"][1])}の設定シート"><a class="dl" href="img/{c["slug"]}-sheet.png">{'ChatGPTに添付する用（元の大きさ）を開く' if c['slug'] == 'beak' else '元の大きさで開く'}</a>'
     cards += f'''<article class="c" id="{c['slug']}"><img src="img/{c['slug']}.webp" width="640" height="512" alt="{e(c['name'][1])}" loading="lazy" decoding="async">
 <div class="b"><p class="sh"><span class="kj">{m[0]}</span>{m[0]}宿 · {e(m[2])}</p>
 <h2>{e(c['name'][1])}<small>{e(c['name'][0])}</small></h2>
@@ -93,7 +93,7 @@ pre{{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;m
 .cp{{width:100%;border:0;border-radius:10px;background:var(--shu);color:#fff6ea;font:inherit;font-weight:700;padding:10px}}
 </style></head><body><header><h1>27宿のキャラクター設定（案）</h1>
 <p>各カードの「ChatGPTへの指示文」で、表情4種の設定シートを描いてもらえます。</p>
-<ol><li>ChatGPTで新しいチャットを開く</li><li>1枚目にそのキャラの絵（moonbondjp.win/art/chars/〇〇.webp）、2枚目にきららの設定シートを添付</li><li>指示文をコピーして送る</li></ol></header>
+<ol><li>ChatGPTで新しいチャットを開く</li><li>1枚目にそのキャラの絵（moonbondjp.win/art/chars/〇〇.webp）、2枚目に<b>ことはの設定シート</b>（ことはのカードの「ChatGPTに添付する用」から保存）を添付</li><li>指示文をコピーして送る</li></ol></header>
 <main class="g">{cards}</main>
 <div class="lb" id="lb"><img id="lbi" alt=""><p>画像を長押しして「写真に保存」</p><button type="button" id="lbc">閉じる</button></div>
 <script>(function(){{var lb=document.getElementById('lb'),im=document.getElementById('lbi');document.querySelectorAll('.dl').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();im.src=a.getAttribute('href');lb.classList.add('on');}});}});function cl(){{lb.classList.remove('on');im.removeAttribute('src');}}document.getElementById('lbc').addEventListener('click',cl);lb.addEventListener('click',function(ev){{if(ev.target===lb)cl();}});}})();
