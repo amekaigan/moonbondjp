@@ -11,9 +11,12 @@ i = s.find('var M = ['); j = s.find('\n];', i)
 M = [re.match(r"\['(.)','([^']*)','([^']*)','([^']*)'", l).groups() for l in s[i:j].split('\n')[1:]]
 from PIL import Image
 def sheet_webp(src, name):
-    im = Image.open(src).convert('RGB'); im.thumbnail((1000, 1000))
+    import cv2, numpy as np
+    from soften_texture import soften
+    arr = soften(cv2.imread(str(src), cv2.IMREAD_COLOR))
+    cv2.imwrite(str(OUT / f'img/{name}.png'), arr)
+    im = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)); im.thumbnail((1000, 1000))
     im.save(OUT / f'img/{name}.webp', 'WEBP', quality=72, method=6)
-    shutil.copy(src, OUT / f'img/{name}.png')
     return im.size
 KW, KH = sheet_webp(ROOT / 'art-src/sheets/star-v3.png', 'kirara-sheet')
 e = html.escape
