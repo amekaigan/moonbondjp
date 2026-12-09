@@ -403,6 +403,10 @@ html[lang="ja"] .sub{font-size:17.5px}
 .mebul li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kin);margin-top:8px}
 .tier > .btn{margin-top:auto}
 .tier ul{flex:1 1 auto}
+.ptype{display:flex;align-items:center;gap:12px}.ptype[hidden]{display:none}
+.ptype>b{flex:none;color:#fff;border-radius:12px;padding:8px 10px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.04em;line-height:1}
+.ptype small{display:block;font-size:13px;font-weight:700}
+.ptype p,.ptype span{font-size:15.5px;line-height:1.5}
 </style>
 <script>
 /* トップの最初の画面のABテスト：group＝5人の絵、fuji＝富士山と猫。訪問者ごとに半々で決めて、次からも同じものを見せる。?hero=group / ?hero=fuji で確認用に切り替えられる */
@@ -593,6 +597,7 @@ document.documentElement.setAttribute('data-hero',v);})();
           <p class="arch" id="rArch"></p>
           <p class="tag" id="rTag"></p>
           <ul class="chips" id="rKw"></ul>
+          <div class="ptype" id="rType" hidden></div>
           <div class="traits" id="rTraits"></div>
           <p id="rRead"></p>
           <div class="love"><span class="mini" data-i="inLove">In love</span><p id="rLove"></p></div>
@@ -1469,6 +1474,21 @@ function charImage(idx, cb){
   im = charImgs[u] = new Image(); im.onload = function(){ cb(im); }; im.src = u;
 }
 
+/*type-start*/
+/* 16タイプ（MBTI風）… tools/add_type.py が書き込む。ここは手で直さない */
+var PTYPE = {"pleiades": "INFJ", "net": "ISTJ", "beak": "ENFP", "three-stars": "ESTP", "well": "INTP", "spirit": "ESFP", "willow": "INFP", "star": "ENTJ", "drawn-bow": "ENFJ", "wings": "ISFP", "chariot": "ESFJ", "horn": "ESFP", "neck": "ESTJ", "root": "ESTJ", "chamber": "ISFJ", "heart": "INFJ", "tail": "ESTP", "winnowing-basket": "ENTP", "dipper": "ISTJ", "maiden": "INTJ", "void": "INFP", "rooftop": "ENFP", "hall": "ENTJ", "wall": "ISFJ", "stride": "ENFJ", "bond": "ISFP", "granary": "ISTP"};
+var PTD = {"INTJ": ["The strategist. Thinks several moves ahead and walks quietly toward a long-range goal.", "先を読んで計画を立てる、戦略家タイプ。一人で深く考え、目標に向かって静かに進む。"], "INTP": ["The researcher. Keeps asking \"why?\" and loves to work out how things really work.", "「なぜ？」を考え続ける、研究者タイプ。冷静で、物事の仕組みを解き明かすのが好き。"], "ENTJ": ["The leader. Sets a goal, rallies people around it and gets results.", "目標を決めて周りを動かす、リーダータイプ。行動力があり、効率よく結果を出す。"], "ENTP": ["The inventor. Quick-witted, full of ideas and happy to say what she really thinks.", "アイデアと議論が好きな、発明家タイプ。頭の回転が速く、思ったことをはっきり言う。"], "INFJ": ["The quiet idealist. Reads people's hearts and looks for the meaning beneath things.", "人の心を見抜く、静かな理想家タイプ。物事の奥にある意味を大切にする。"], "INFP": ["The romantic. Gentle and dreamy, and fiercely loyal to what she loves.", "やさしく夢見る、ロマンチストタイプ。自分の気持ちや大事なものに一途。"], "ENFJ": ["The mentor. Encourages others, leads warmly and brings out the best in people.", "みんなを励まして導く、先生タイプ。面倒見がよく、人の良さを引き出す。"], "ENFP": ["The spark. Curious and talkative, always excited by something new.", "好奇心いっぱいの、盛り上げ役タイプ。人と話すのが好きで、新しいことにわくわくする。"], "ISTJ": ["The steady craftswoman. Keeps her promises and builds things step by step.", "まじめでコツコツ型の、職人タイプ。約束を守り、着実に積み上げる。"], "ISFJ": ["The protector. Kind and modest, quietly looking after everyone around her.", "周りをそっと支える、守り手タイプ。やさしく控えめで、細やかに気を配る。"], "ESTJ": ["The organiser. Clear and fair, she values rules and gets things done properly.", "決まりを大事にする、まとめ役タイプ。はっきりしていて、物事をきちんと進める。"], "ESFJ": ["The host. Sociable and caring, she makes sure everyone gets along.", "人と人をつなぐ、お世話役タイプ。社交的で、みんなが仲良くいられるよう気を配る。"], "ISTP": ["The lone artisan. Cool and capable, she does things her own way.", "一人で何でもこなす、職人肌タイプ。クールで、自分のやり方を貫く。"], "ISFP": ["The free artist. Gentle and light on her feet, guided by her own senses.", "自由でやさしい、芸術家タイプ。自分の感覚を大切に、身軽に生きる。"], "ESTP": ["The trailblazer. Bold and quick to act, she figures things out on the move.", "まず動いて道を切りひらく、挑戦者タイプ。大胆で、行動しながら考える。"], "ESFP": ["The life of the party. Lives in the moment and makes everyone around her smile.", "その場を明るくする、人気者タイプ。今を楽しみ、周りも楽しませる。"]};
+var PGRP = {"NT": ["Thinkers", "考える派", "#7d55a3"], "NF": ["Heart-led", "想う派", "#2e9461"], "SJ": ["Keepers", "守る派", "#2f86a6"], "SP": ["Movers", "動く派", "#b9841a"]};
+function ptGroup(t){ return t.slice(1,3) === 'NT' ? 'NT' : t.slice(1,3) === 'NF' ? 'NF' : (t[3] === 'J' ? 'SJ' : 'SP'); }
+function renderType(idx){
+  var el = $('rType'), t = PTYPE[charSlug(idx)];
+  if (!el) return; if (!t){ el.hidden = true; return; }
+  var g = PGRP[ptGroup(t)];
+  el.innerHTML = '<b style="background:' + g[2] + '">' + t + '</b><span><small style="color:' + g[2] + '">' + L(g[0] + ' · 16-type personality (MBTI-style)', g[1] + ' · 16タイプ（MBTI）で見ると') + '</small>' + L(PTD[t][0], PTD[t][1]) + '</span>';
+  el.hidden = false;
+}
+/*type-end*/
+
 /* ---------- reading card ---------- */
 function renderMansion(idx, mode){
   viewIdx = idx; viewMode = mode;
@@ -1485,6 +1505,7 @@ function renderMansion(idx, mode){
   $('rArch').textContent = L(m[3], j[0]);
   $('rTag').textContent = L(m[4], j[1]);
   $('rKw').innerHTML = L(m[5], j[2]).map(function(k){ return '<li class="chip">' + k + '</li>'; }).join('');
+  renderType(idx);
   $('rTraits').innerHTML = m[11].map(function(v, i){
     var dots = ''; for (var k = 1; k <= 5; k++) dots += '<i' + (k <= v ? ' class="on"' : '') + '></i>';
     return '<div class="trait"><span>' + L(TRAITS[i][0], TRAITS[i][1]) + '</span><span class="dots" role="img" aria-label="' + L(v + ' of 5', '5段階中' + v) + '">' + dots + '</span></div>';
