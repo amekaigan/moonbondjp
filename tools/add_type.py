@@ -40,7 +40,7 @@ for c in CHARS:
         f'<div class="ptype"><b style="background:{g[2]}">{t}</b><div><small style="color:{g[2]}">{g[0]} · 16-type personality</small><p>{esc(TYPES[t][0])}</p></div></div>'
         f'<div class="chips">{letters}</div>'
         f'<p><b>Why {t}?</b> {esc(WHY[slug][0])}</p>'
-        '<p class="small">The four letters are a playful second lens, in the style of MBTI 16-type personality tests. They are not part of traditional Shukuyō.</p></section>\n'
+        f'<p class="small">The four letters are a playful second lens, in the style of MBTI 16-type personality tests. They are not part of traditional Shukuyō. <a href="/types/#{t.lower()}">See the moon girl for every type</a>.</p></section>\n'
         "<!--type-end-->")
     s = put(s, '<!--type-start-->', '<!--type-end-->', block, '<!--extra-start-->')
     open(p, 'w', encoding='utf-8').write(add_css(s))

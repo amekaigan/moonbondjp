@@ -117,3 +117,11 @@ WHY = {
  'granary': ("\"I'll go my own way\": a lone wolf (I, P), dependable and able to handle anything alone (T).",
              "「わたしの道を行く」一匹狼（I・P）。たのもしく、一人で何でもこなす（T）。"),
 }
+
+# グループの一言 (英語, 日本語)
+GROUP_DESC = {
+ 'NT': ("See the world through ideas and logic.", "アイデアと理屈で世界を見る人たち"),
+ 'NF': ("Led by feelings, ideals and the people they love.", "人の気持ちや理想を大切にする人たち"),
+ 'SJ': ("Keep promises, follow through and hold everyone together.", "約束や決まりを守り、周りを支える人たち"),
+ 'SP': ("Live in the moment and learn by doing.", "今この瞬間を楽しみ、体で動く人たち"),
+}
