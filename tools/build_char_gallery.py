@@ -12,8 +12,7 @@ M = [re.match(r"\['(.)','([^']*)','([^']*)','([^']*)'", l).groups() for l in s[i
 from PIL import Image
 def sheet_webp(src, name):
     import cv2, numpy as np
-    from soften_texture import soften
-    arr = soften(cv2.imread(str(src), cv2.IMREAD_COLOR))
+    arr = cv2.imread(str(src), cv2.IMREAD_COLOR)
     cv2.imwrite(str(OUT / f'img/{name}.png'), arr)
     im = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)); im.thumbnail((1000, 1000))
     im.save(OUT / f'img/{name}.webp', 'WEBP', quality=72, method=6)
@@ -49,7 +48,7 @@ FIX_STAR = "とても良いです。一番右（④）だけ直してくださ�
 
 cards = ''
 for k, c in enumerate(CHARS):
-    shutil.copy(ROOT / f"public/art/chars/{c['slug']}-s.webp", OUT / f"img/{c['slug']}.webp")
+    shutil.copy(ROOT / f"public/art/chars2/{c['slug']}-s.webp", OUT / f"img/{c['slug']}.webp")
     m = M[k]
     if c['slug'] == 'star':
         pr = FIX_STAR
@@ -96,7 +95,7 @@ pre{{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;m
 .cp{{width:100%;border:0;border-radius:10px;background:var(--shu);color:#fff6ea;font:inherit;font-weight:700;padding:10px}}
 </style></head><body><header><h1>27宿のキャラクター設定（案）</h1>
 <p>各カードの「ChatGPTへの指示文」で、表情4種の設定シートを描いてもらえます。</p>
-<ol><li>ChatGPTで新しいチャットを開く</li><li>1枚目にそのキャラの絵（moonbondjp.win/art/chars/〇〇.webp）、2枚目に<b>ことはの設定シート</b>（ことはのカードの「ChatGPTに添付する用」から保存）を添付</li><li>指示文をコピーして送る</li></ol></header>
+<ol><li>ChatGPTで新しいチャットを開く</li><li>1枚目にそのキャラの絵（moonbondjp.win/art/chars2/〇〇.webp）、2枚目に<b>ことはの設定シート</b>（ことはのカードの「ChatGPTに添付する用」から保存）を添付</li><li>指示文をコピーして送る</li></ol></header>
 <main class="g">{cards}</main>
 <div class="lb" id="lb"><img id="lbi" alt=""><p>画像を長押しして「写真に保存」</p><button type="button" id="lbc">閉じる</button></div>
 <script>(function(){{var lb=document.getElementById('lb'),im=document.getElementById('lbi');document.querySelectorAll('.dl').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();im.src=a.getAttribute('href');lb.classList.add('on');}});}});function cl(){{lb.classList.remove('on');im.removeAttribute('src');}}document.getElementById('lbc').addEventListener('click',cl);lb.addEventListener('click',function(ev){{if(ev.target===lb)cl();}});}})();

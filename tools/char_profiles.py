@@ -1,6 +1,6 @@
 """27宿のキャラクター設定（案）。並びは public/full/index.html の M と同じ（昴〜胃）。
 各キャラ:
-  slug     … 絵のファイル名（public/art/chars/<slug>.webp）
+  slug     … 絵のファイル名（public/art/chars2/<slug>.webp）
   name     … キャラの名前 (en, ja)
   traits   … 性格を3語で [(en, ja) x3]
   line     … 口ぐせ (en, ja)

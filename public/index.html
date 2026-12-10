@@ -447,8 +447,8 @@ document.documentElement.setAttribute('data-hero',v);})();
     <h1 data-i="h1">What connects<br>you and me?</h1>
     <p class="sub" data-i="sub">A little closer to understanding each other.</p>
   </div>
-  <img class="hero-group" data-srcset="art/group-v2-s.webp 760w, art/group-v2.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
-  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-v2-s.webp';}})();</script>
+  <img class="hero-group" data-srcset="art/group-v3-s.webp 760w, art/group-v3.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
+  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-v3-s.webp';}})();</script>
   <div class="wrap hero-cta">
     <p class="lede" data-i="lede">Two birthdays. One hidden connection.</p>
     <button class="btn hero-btn" type="button" id="startBtn"><span data-i="cta">Check our compatibility</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1463,12 +1463,12 @@ function renderFreeExtras(a, b, key, pk){
   $('scenes').insertBefore(li, $('scenes').firstChild);
 }
 
-/* ---------- character art（できた宿から順に /art/chars/ に置く） ---------- */
+/* ---------- character art（できた宿から順に /art/chars2/ に置く） ---------- */
 var CHARS = {'pleiades':1, 'net':1, 'beak':1, 'three-stars':1, 'well':1, 'spirit':2, 'rooftop':1, 'willow':2, 'star':2, 'drawn-bow':2, 'wings':2, 'chariot':2, 'horn':1, 'neck':1, 'root':1, 'chamber':1, 'heart':1, 'tail':2, 'winnowing-basket':1, 'dipper':1, 'maiden':1, 'void':1, 'hall':1, 'wall':1, 'stride':1, 'bond':1, 'granary':1};
 function charSlug(idx){ return M[idx][2].toLowerCase().replace(/[^a-z]+/g, '-'); }
 function hasChar(idx){ return !!CHARS[charSlug(idx)]; }
 /* 絵を差し替えたら CHARS の数字を上げる（ブラウザに残った古い絵を読み直させるため） */
-function charURL(idx, small){ return '/art/chars/' + charSlug(idx) + (small ? '-s' : '') + '.webp?v=' + CHARS[charSlug(idx)]; }
+function charURL(idx, small){ return '/art/chars2/' + charSlug(idx) + (small ? '-s' : '') + '.webp?v=' + CHARS[charSlug(idx)]; }
 function charAlt(idx){ var m = M[idx]; return L('The ' + m[2] + ' Mansion girl in a ' + m[8][0] + ' kimono, with her little obi spirit', m[0] + '宿の女の子。' + m[8][1] + 'の着物に、帯から生まれた精を連れている'); }
 var charImgs = {};
 function charImage(idx, cb){

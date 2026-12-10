@@ -38,7 +38,7 @@ for g in ORDER:
         girls = ''
         for k, c in BY[t]:
             m = M[k]; slug = c['slug']; short = m[2]
-            girls += (f'<a class="girl" href="/mansions/{slug}/"><img src="/art/chars/{slug}-s.webp?v={VER.get(slug, 1)}" alt="{e(c["name"][0])}, the {e(short)} Mansion girl" width="640" height="512" loading="lazy" decoding="async">'
+            girls += (f'<a class="girl" href="/mansions/{slug}/"><img src="/art/chars2/{slug}-s.webp?v={VER.get(slug, 1)}" alt="{e(c["name"][0])}, the {e(short)} Mansion girl" width="640" height="512" loading="lazy" decoding="async">'
                       f'<span class="gn"><b>{e(c["name"][0])}</b>{e(short)} Mansion <span lang="ja">{m[0]}宿</span></span>'
                       f'<span class="ga">{e(m[3])}</span><span class="gw">{e(WHY[slug][0])}</span></a>')
         letters = ' · '.join(f'{x} {LETTERS[x][0]}' for x in t)

@@ -493,7 +493,7 @@ function dayLabel(x){ return L(x.m + '/' + x.d + ' ' + DOW[0][x.w], x.m + '月' 
 
 function mp(i){
   var s = charSlug(i), v = CHARS[s];
-  var im = v ? '<img src="/art/chars/' + s + '-s.webp?v=' + v + '" alt="" width="68" height="54">' : '<b lang="ja">' + M[i][0] + '</b>';
+  var im = v ? '<img src="/art/chars2/' + s + '-s.webp?v=' + v + '" alt="" width="68" height="54">' : '<b lang="ja">' + M[i][0] + '</b>';
   return '<div class="mp">' + im + '<small>' + esc(lang === 'ja' ? M[i][0] + '宿' : M[i][2]) + '</small></div>';
 }
 function pkey(key){
@@ -507,7 +507,7 @@ function pkey(key){
 function render(){
   if (!mine) return;
   var a = mine.idx, m = M[a], j = MJ[a], slug = charSlug(a), D = ME[slug], h = '';
-  var big = CHARS[slug] ? '<img class="cover-art" src="/art/chars/' + slug + '.webp?v=' + CHARS[slug] + '" alt="" width="1200" height="960">' : '';
+  var big = CHARS[slug] ? '<img class="cover-art" src="/art/chars2/' + slug + '.webp?v=' + CHARS[slug] + '" alt="" width="1200" height="960">' : '';
   h += '<section class="cover">' + big +
     '<p class="cover-for">' + L('A reading for you', 'あなたのための鑑定') + '</p>' +
     '<p class="cover-names">' + L(m[2] + ' Mansion', m[0] + '宿（' + YOMI[a] + '）') + '</p>' +
