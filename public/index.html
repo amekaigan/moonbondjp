@@ -95,10 +95,19 @@ html[data-hero=group] .hero .hero-copy{padding-bottom:6px}
 html[data-hero=group] .hero .hero-copy{z-index:1;text-shadow:0 1px 10px rgba(2,30,80,.85)}
 html[data-hero=group] .hero .hero-copy > *{max-width:min(64%,440px)}
 html[data-hero=group] .hero .hero-copy h1{max-width:none}
+html[data-hero=group] .hero .eyebrow{max-width:calc(100% - 172px)}
 html[data-hero=group] .hero .hero-cta{z-index:1;padding-top:0;margin-top:-9%}
 html[data-hero=group] .hero .hero-cta .lede{text-shadow:0 1px 8px rgba(2,30,80,.9)}
 html[data-hero=group] .hero .hero-cta .lede{color:#fff6ea}
 html:not([data-hero=group]) .hero-group{display:none}
+html[data-hero=group] .hero .hero-copy > .hero-badges{max-width:none}
+.hero-badges{position:absolute;top:6px;right:10px;display:flex;gap:0;margin:0;padding:0;list-style:none;z-index:2}
+.hero-badges li{width:60px;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.hero-badges .md{position:relative;width:60px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--kin);font-weight:800;font-size:13px;letter-spacing:-.02em;line-height:1;text-shadow:0 1px 6px rgba(2,30,80,.9)}
+.hero-badges .lr{position:absolute;inset:0;width:60px;height:48px}
+.hero-badges .md>span{position:relative}
+.hero-badges .lb{font-size:10.5px;font-weight:500;line-height:1.2;color:var(--paper);white-space:nowrap;text-shadow:0 1px 6px rgba(2,30,80,.95)}
+html:not([data-hero=group]) .hero-badges{display:none}
 .hero-copy{position:relative;display:flex;flex-direction:column;gap:12px;padding-top:26px}
 .hero-copy > *{max-width:min(66%,440px)}
 .eyebrow{font-size:14.5px;font-weight:500;color:var(--kin);letter-spacing:.03em}
@@ -446,6 +455,11 @@ document.documentElement.setAttribute('data-hero',v);})();
     <p class="eyebrow" data-i="eyebrow">Shukuyō · Japan's moon astrology</p>
     <h1 data-i="h1">What connects<br>you and me?</h1>
     <p class="sub" data-i="sub">A little closer to understanding each other.</p>
+    <ul class="hero-badges" aria-label="About Moonbond">
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span>1200</span></span><span class="lb" data-i="bd1">years old</span></li>
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span>729</span></span><span class="lb" data-i="bd2">pairings</span></li>
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span data-i="bd3n">Free</span></span><span class="lb" data-i="bd3">no sign-up</span></li>
+    </ul>
   </div>
   <img class="hero-group" data-srcset="art/group-v3-s.webp 760w, art/group-v3.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
   <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-v3-s.webp';}})();</script>
@@ -1011,6 +1025,7 @@ var JA = {
   meKick:'あなた編のくわしい鑑定', meH:'あなた自身を、もっと深く知る', mea:'本当のあなた、強みとつまずきやすいところ', meb:'恋愛のしかたと、くり返しやすいパターン', mec:'仕事とお金', med:'運をくれる人と、ていねいに付き合いたい人', mee:'運気の流れ（今年からの5年、12か月、これからの30日）', mePrice:'全6章。あなたの宿に合わせて書かれます', meBtn:'あなた編の鑑定を読む　→',
   t3name:'カップル完全版', t3chip:'ぜんぶ入り', t3a:'くわしい相性鑑定のすべて', t3b:'二人が出会った意味', t3c:'一緒に暮らす時のコツ', t3d:'この先12か月、二人に良い日', t3e:'二人の名前が入った、記念の鑑定証', t3btn:'カップル完全版を読む',
   abH:'宿曜とは',
+  bd1:'年の歴史', bd2:'通りの相性', bd3n:'無料', bd3:'登録不要',
   f1:'月が毎月通る宿の数', f2:'空海が唐から持ち帰ったと伝わる年', f3:'二人の相性の種類',
   q1:'宿曜占星術とは？', a1:'宿曜（しゅくよう、すくよう）は、27の宿をもとにした日本の占星術です。原典は9世紀に唐から日本へ伝わりました。',
   q2:'西洋の月星座とどう違う？', a2:'西洋の月星座は、生まれた時刻の月を12星座のどれかに当てはめます。宿曜は月の通り道を27の宿に分け、旧暦の誕生日から読むので、出生時刻は要りません。',
