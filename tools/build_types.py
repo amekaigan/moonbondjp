@@ -99,7 +99,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:url" content="{URL}">
 <meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="{e(DESC)}">
-<meta property="og:image" content="https://moonbondjp.win/art/og.jpg">
+<meta property="og:image" content="https://moonbondjp.win/art/og-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
