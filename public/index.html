@@ -91,7 +91,7 @@ button,select{font-family:inherit}
 html[data-hero=group] .hero{background:#022b76;min-height:0;gap:0}
 html[data-hero=group] .hero .scene{display:none}
 html[data-hero=group] .hero .hero-copy{padding-bottom:6px}
-.hero-group{position:relative;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1/1;margin-top:calc(-1 * min(34vw,150px));-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent)}
+.hero-group{position:relative;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin-top:calc(-1 * min(34vw,150px));-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent)}
 html[data-hero=group] .hero .hero-copy{z-index:1;text-shadow:0 1px 10px rgba(2,30,80,.85)}
 html[data-hero=group] .hero .hero-copy > *{max-width:min(64%,440px)}
 html[data-hero=group] .hero .hero-copy h1{max-width:none}
@@ -447,8 +447,8 @@ document.documentElement.setAttribute('data-hero',v);})();
     <h1 data-i="h1">What connects<br>you and me?</h1>
     <p class="sub" data-i="sub">A little closer to understanding each other.</p>
   </div>
-  <img class="hero-group" data-srcset="art/group-s.webp 760w, art/group.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
-  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-s.webp';}})();</script>
+  <img class="hero-group" data-srcset="art/group-v2-s.webp 760w, art/group-v2.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
+  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-v2-s.webp';}})();</script>
   <div class="wrap hero-cta">
     <p class="lede" data-i="lede">Two birthdays. One hidden connection.</p>
     <button class="btn hero-btn" type="button" id="startBtn"><span data-i="cta">Check our compatibility</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
