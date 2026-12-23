@@ -21,6 +21,12 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('button, a, .tile, [data-buy]');
     if (!t) return;
+    if (t.classList.contains('sample-link')) {
+      var sp = (t.getAttribute('href') || '').split('/')[1];
+      var where = t.closest('.tier') ? 'plans' : t.closest('.meup') ? 'me_upsell' : t.closest('.locked') ? 'bond_lock' : 'other';
+      mbTrack('sample_click', { plan: sp, where: where, lang: lang() }); return;
+    }
+    if (t.closest && t.closest('.sample-bar') && t.tagName === 'A') { mbTrack('sample_cta_click', { plan: samplePlan, lang: lang() }); return; }
     if (t.hasAttribute('data-buy')) { mbTrack('buy_click', { plan: t.getAttribute('data-buy'), lang: lang() }); return; }
     if (t.id === 'compareBtn') { mbTrack('compare_click', { lang: lang() }); return; }
     if (t.id === 'langEn' || t.id === 'langJa') { mbTrack('lang_switch', { to: t.id === 'langJa' ? 'ja' : 'en' }); return; }
@@ -34,4 +40,21 @@
     if (e.target && e.target.id === 'birthForm') mbTrack(isFull ? 'full_diagnose' : 'diagnose', { lang: lang() });
   }, true);
   if (isFull) mbTrack('full_view', { lang: lang() });
+  /* 見本ページ：見た・最後まで読んだ、を記録する。見た人は以後の訪問でも saw_sample を付け、購入率を見ていない人と比べられるようにする */
+  var sm = location.pathname.match(/^\/(me|full|couple)\/sample\/?$/);
+  var samplePlan = sm ? sm[1] : '';
+  var sawSample = '';
+  try { sawSample = localStorage.getItem('mb_saw_sample') || ''; } catch (e) {}
+  if (sm) {
+    sawSample = sawSample || '1';
+    try { localStorage.setItem('mb_saw_sample', sawSample); } catch (e) {}
+    mbTrack('sample_view', { plan: samplePlan, lang: lang() });
+    var endSent = false;
+    window.addEventListener('scroll', function () {
+      if (endSent) return;
+      var h = document.documentElement;
+      if ((window.scrollY + window.innerHeight) / h.scrollHeight >= 0.9) { endSent = true; mbTrack('sample_read_end', { plan: samplePlan, lang: lang() }); }
+    }, { passive: true });
+  }
+  if (sawSample) gtag('set', 'user_properties', { saw_sample: 'yes' });
 })();
