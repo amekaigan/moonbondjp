@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://moonbondjp.win/">
 <meta property="og:title" content="Moonbond · Shukuyō Compatibility Test">
 <meta property="og:description" content="Two birthdays. One hidden connection. A free reading from Shukuyō, Japan's 1,200-year-old moon astrology.">
-<meta property="og:image" content="https://moonbondjp.win/art/og.jpg">
+<meta property="og:image" content="https://moonbondjp.win/art/og-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,14 +88,26 @@ button,select{font-family:inherit}
   @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
   @keyframes flicker{0%,100%{opacity:1}45%{opacity:.5}70%{opacity:.9}}
 }
-html[data-hero=group] .hero{background:#03419a;min-height:0;gap:0}
+html[data-hero=group] .hero{background:#022b76;min-height:0;gap:0}
 html[data-hero=group] .hero .scene{display:none}
 html[data-hero=group] .hero .hero-copy{padding-bottom:6px}
-html[data-hero=group] .hero .hero-copy > *{max-width:none}
-.hero-group{display:block;width:100%;height:auto;aspect-ratio:3/2;margin-top:4px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-html[data-hero=group] .hero .hero-cta{padding-top:16px}
+.hero-group{position:relative;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin-top:calc(-1 * min(34vw,150px));-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 86%,transparent)}
+html[data-hero=group] .hero .hero-copy{z-index:1;text-shadow:0 1px 10px rgba(2,30,80,.85)}
+html[data-hero=group] .hero .hero-copy > *{max-width:min(64%,440px)}
+html[data-hero=group] .hero .hero-copy h1{max-width:none}
+html[data-hero=group] .hero .eyebrow{max-width:calc(100% - 172px)}
+html[data-hero=group] .hero .hero-cta{z-index:1;padding-top:0;margin-top:-9%}
+html[data-hero=group] .hero .hero-cta .lede{text-shadow:0 1px 8px rgba(2,30,80,.9)}
 html[data-hero=group] .hero .hero-cta .lede{color:#fff6ea}
 html:not([data-hero=group]) .hero-group{display:none}
+html[data-hero=group] .hero .hero-copy > .hero-badges{max-width:none}
+.hero-badges{position:absolute;top:6px;right:10px;display:flex;gap:0;margin:0;padding:0;list-style:none;z-index:2}
+.hero-badges li{width:60px;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.hero-badges .md{position:relative;width:60px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--kin);font-weight:800;font-size:13px;letter-spacing:-.02em;line-height:1;text-shadow:0 1px 6px rgba(2,30,80,.9)}
+.hero-badges .lr{position:absolute;inset:0;width:60px;height:48px}
+.hero-badges .md>span{position:relative}
+.hero-badges .lb{font-size:10.5px;font-weight:500;line-height:1.2;color:var(--paper);white-space:nowrap;text-shadow:0 1px 6px rgba(2,30,80,.95)}
+html:not([data-hero=group]) .hero-badges{display:none}
 .hero-copy{position:relative;display:flex;flex-direction:column;gap:12px;padding-top:26px}
 .hero-copy > *{max-width:min(66%,440px)}
 .eyebrow{font-size:14.5px;font-weight:500;color:var(--kin);letter-spacing:.03em}
@@ -403,6 +415,10 @@ html[lang="ja"] .sub{font-size:17.5px}
 .mebul li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kin);margin-top:8px}
 .tier > .btn{margin-top:auto}
 .tier ul{flex:1 1 auto}
+.ptype{display:flex;align-items:center;gap:12px}.ptype[hidden]{display:none}
+.ptype>b{flex:none;color:#fff;border-radius:12px;padding:8px 10px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.04em;line-height:1}
+.ptype small{display:block;font-size:13px;font-weight:700}
+.ptype p,.ptype span{font-size:15.5px;line-height:1.5}
 </style>
 <script>
 /* トップの最初の画面のABテスト：group＝5人の絵、fuji＝富士山と猫。訪問者ごとに半々で決めて、次からも同じものを見せる。?hero=group / ?hero=fuji で確認用に切り替えられる */
@@ -439,9 +455,14 @@ document.documentElement.setAttribute('data-hero',v);})();
     <p class="eyebrow" data-i="eyebrow">Shukuyō · Japan's moon astrology</p>
     <h1 data-i="h1">What connects<br>you and me?</h1>
     <p class="sub" data-i="sub">A little closer to understanding each other.</p>
+    <ul class="hero-badges" aria-label="About Moonbond">
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span>1200</span></span><span class="lb" data-i="bd1">years old</span></li>
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span>729</span></span><span class="lb" data-i="bd2">pairings</span></li>
+      <li><span class="md"><svg class="lr" viewBox="0 0 70 56" aria-hidden="true"><g fill="currentColor"><ellipse cx="25.8" cy="46.8" rx="2.6" ry="5.8" transform="rotate(228 25.8 46.8)"/><ellipse cx="16.2" cy="42.4" rx="2.6" ry="5.8" transform="rotate(252 16.2 42.4)"/><ellipse cx="10.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(276 10.0 35.5)"/><ellipse cx="8.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(300 8.0 27.3)"/><ellipse cx="10.7" cy="19.2" rx="2.6" ry="5.8" transform="rotate(324 10.7 19.2)"/><ellipse cx="44.2" cy="46.8" rx="2.6" ry="5.8" transform="rotate(132 44.2 46.8)"/><ellipse cx="53.8" cy="42.4" rx="2.6" ry="5.8" transform="rotate(108 53.8 42.4)"/><ellipse cx="60.0" cy="35.5" rx="2.6" ry="5.8" transform="rotate(84 60.0 35.5)"/><ellipse cx="62.0" cy="27.3" rx="2.6" ry="5.8" transform="rotate(60 62.0 27.3)"/><ellipse cx="59.3" cy="19.2" rx="2.6" ry="5.8" transform="rotate(36 59.3 19.2)"/></g></svg><span data-i="bd3n">Free</span></span><span class="lb" data-i="bd3">no sign-up</span></li>
+    </ul>
   </div>
-  <img class="hero-group" data-srcset="art/group-s.webp 900w, art/group.webp 1536w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little obi spirits, under a golden full moon" width="1536" height="1024" fetchpriority="high">
-  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-s.webp';}})();</script>
+  <img class="hero-group" data-srcset="art/group-v3-s.webp 760w, art/group-v3.webp 1254w" sizes="(min-width:760px) 760px, 100vw" alt="Five of the 27 moon girls in kimono with their little spirit companions, under a big golden full moon over Japanese pampas grass" width="1254" height="1254" fetchpriority="high">
+  <script>(function(){var g=document.querySelector('.hero-group');if(document.documentElement.getAttribute('data-hero')==='group'){g.srcset=g.getAttribute('data-srcset');g.src='art/group-v3-s.webp';}})();</script>
   <div class="wrap hero-cta">
     <p class="lede" data-i="lede">Two birthdays. One hidden connection.</p>
     <button class="btn hero-btn" type="button" id="startBtn"><span data-i="cta">Check our compatibility</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -593,6 +614,7 @@ document.documentElement.setAttribute('data-hero',v);})();
           <p class="arch" id="rArch"></p>
           <p class="tag" id="rTag"></p>
           <ul class="chips" id="rKw"></ul>
+          <div class="ptype" id="rType" hidden></div>
           <div class="traits" id="rTraits"></div>
           <p id="rRead"></p>
           <div class="love"><span class="mini" data-i="inLove">In love</span><p id="rLove"></p></div>
@@ -1003,6 +1025,7 @@ var JA = {
   meKick:'あなた編のくわしい鑑定', meH:'あなた自身を、もっと深く知る', mea:'本当のあなた、強みとつまずきやすいところ', meb:'恋愛のしかたと、くり返しやすいパターン', mec:'仕事とお金', med:'運をくれる人と、ていねいに付き合いたい人', mee:'運気の流れ（今年からの5年、12か月、これからの30日）', mePrice:'全6章。あなたの宿に合わせて書かれます', meBtn:'あなた編の鑑定を読む　→',
   t3name:'カップル完全版', t3chip:'ぜんぶ入り', t3a:'くわしい相性鑑定のすべて', t3b:'二人が出会った意味', t3c:'一緒に暮らす時のコツ', t3d:'この先12か月、二人に良い日', t3e:'二人の名前が入った、記念の鑑定証', t3btn:'カップル完全版を読む',
   abH:'宿曜とは',
+  bd1:'年の歴史', bd2:'通りの相性', bd3n:'無料', bd3:'登録不要',
   f1:'月が毎月通る宿の数', f2:'空海が唐から持ち帰ったと伝わる年', f3:'二人の相性の種類',
   q1:'宿曜占星術とは？', a1:'宿曜（しゅくよう、すくよう）は、27の宿をもとにした日本の占星術です。原典は9世紀に唐から日本へ伝わりました。',
   q2:'西洋の月星座とどう違う？', a2:'西洋の月星座は、生まれた時刻の月を12星座のどれかに当てはめます。宿曜は月の通り道を27の宿に分け、旧暦の誕生日から読むので、出生時刻は要りません。',
@@ -1455,12 +1478,12 @@ function renderFreeExtras(a, b, key, pk){
   $('scenes').insertBefore(li, $('scenes').firstChild);
 }
 
-/* ---------- character art（できた宿から順に /art/chars/ に置く） ---------- */
+/* ---------- character art（できた宿から順に /art/chars2/ に置く） ---------- */
 var CHARS = {'pleiades':1, 'net':1, 'beak':1, 'three-stars':1, 'well':1, 'spirit':2, 'rooftop':1, 'willow':2, 'star':2, 'drawn-bow':2, 'wings':2, 'chariot':2, 'horn':1, 'neck':1, 'root':1, 'chamber':1, 'heart':1, 'tail':2, 'winnowing-basket':1, 'dipper':1, 'maiden':1, 'void':1, 'hall':1, 'wall':1, 'stride':1, 'bond':1, 'granary':1};
 function charSlug(idx){ return M[idx][2].toLowerCase().replace(/[^a-z]+/g, '-'); }
 function hasChar(idx){ return !!CHARS[charSlug(idx)]; }
 /* 絵を差し替えたら CHARS の数字を上げる（ブラウザに残った古い絵を読み直させるため） */
-function charURL(idx, small){ return '/art/chars/' + charSlug(idx) + (small ? '-s' : '') + '.webp?v=' + CHARS[charSlug(idx)]; }
+function charURL(idx, small){ return '/art/chars2/' + charSlug(idx) + (small ? '-s' : '') + '.webp?v=' + CHARS[charSlug(idx)]; }
 function charAlt(idx){ var m = M[idx]; return L('The ' + m[2] + ' Mansion girl in a ' + m[8][0] + ' kimono, with her little obi spirit', m[0] + '宿の女の子。' + m[8][1] + 'の着物に、帯から生まれた精を連れている'); }
 var charImgs = {};
 function charImage(idx, cb){
@@ -1468,6 +1491,21 @@ function charImage(idx, cb){
   if (im){ if (im.complete && im.naturalWidth) cb(im); else im.addEventListener('load', function(){ cb(im); }); return; }
   im = charImgs[u] = new Image(); im.onload = function(){ cb(im); }; im.src = u;
 }
+
+/*type-start*/
+/* 16タイプ（MBTI風）… tools/add_type.py が書き込む。ここは手で直さない */
+var PTYPE = {"pleiades": "INFJ", "net": "ISTJ", "beak": "ENFP", "three-stars": "ESTP", "well": "INTP", "spirit": "ESFP", "willow": "INFP", "star": "ENTJ", "drawn-bow": "ENFJ", "wings": "ISFP", "chariot": "ESFJ", "horn": "ESFP", "neck": "ESTJ", "root": "ESTJ", "chamber": "ISFJ", "heart": "INFJ", "tail": "ESTP", "winnowing-basket": "ENTP", "dipper": "ISTJ", "maiden": "INTJ", "void": "INFP", "rooftop": "ENFP", "hall": "ENTJ", "wall": "ISFJ", "stride": "ENFJ", "bond": "ISFP", "granary": "ISTP"};
+var PTD = {"INTJ": ["The strategist. Thinks several moves ahead and walks quietly toward a long-range goal.", "先を読んで計画を立てる、戦略家タイプ。一人で深く考え、目標に向かって静かに進む。"], "INTP": ["The researcher. Keeps asking \"why?\" and loves to work out how things really work.", "「なぜ？」を考え続ける、研究者タイプ。冷静で、物事の仕組みを解き明かすのが好き。"], "ENTJ": ["The leader. Sets a goal, rallies people around it and gets results.", "目標を決めて周りを動かす、リーダータイプ。行動力があり、効率よく結果を出す。"], "ENTP": ["The inventor. Quick-witted, full of ideas and happy to say what she really thinks.", "アイデアと議論が好きな、発明家タイプ。頭の回転が速く、思ったことをはっきり言う。"], "INFJ": ["The quiet idealist. Reads people's hearts and looks for the meaning beneath things.", "人の心を見抜く、静かな理想家タイプ。物事の奥にある意味を大切にする。"], "INFP": ["The romantic. Gentle and dreamy, and fiercely loyal to what she loves.", "やさしく夢見る、ロマンチストタイプ。自分の気持ちや大事なものに一途。"], "ENFJ": ["The mentor. Encourages others, leads warmly and brings out the best in people.", "みんなを励まして導く、先生タイプ。面倒見がよく、人の良さを引き出す。"], "ENFP": ["The spark. Curious and talkative, always excited by something new.", "好奇心いっぱいの、盛り上げ役タイプ。人と話すのが好きで、新しいことにわくわくする。"], "ISTJ": ["The steady craftswoman. Keeps her promises and builds things step by step.", "まじめでコツコツ型の、職人タイプ。約束を守り、着実に積み上げる。"], "ISFJ": ["The protector. Kind and modest, quietly looking after everyone around her.", "周りをそっと支える、守り手タイプ。やさしく控えめで、細やかに気を配る。"], "ESTJ": ["The organiser. Clear and fair, she values rules and gets things done properly.", "決まりを大事にする、まとめ役タイプ。はっきりしていて、物事をきちんと進める。"], "ESFJ": ["The host. Sociable and caring, she makes sure everyone gets along.", "人と人をつなぐ、お世話役タイプ。社交的で、みんなが仲良くいられるよう気を配る。"], "ISTP": ["The lone artisan. Cool and capable, she does things her own way.", "一人で何でもこなす、職人肌タイプ。クールで、自分のやり方を貫く。"], "ISFP": ["The free artist. Gentle and light on her feet, guided by her own senses.", "自由でやさしい、芸術家タイプ。自分の感覚を大切に、身軽に生きる。"], "ESTP": ["The trailblazer. Bold and quick to act, she figures things out on the move.", "まず動いて道を切りひらく、挑戦者タイプ。大胆で、行動しながら考える。"], "ESFP": ["The life of the party. Lives in the moment and makes everyone around her smile.", "その場を明るくする、人気者タイプ。今を楽しみ、周りも楽しませる。"]};
+var PGRP = {"NT": ["Thinkers", "考える派", "#7d55a3"], "NF": ["Heart-led", "想う派", "#2e9461"], "SJ": ["Keepers", "守る派", "#2f86a6"], "SP": ["Movers", "動く派", "#b9841a"]};
+function ptGroup(t){ return t.slice(1,3) === 'NT' ? 'NT' : t.slice(1,3) === 'NF' ? 'NF' : (t[3] === 'J' ? 'SJ' : 'SP'); }
+function renderType(idx){
+  var el = $('rType'), t = PTYPE[charSlug(idx)];
+  if (!el) return; if (!t){ el.hidden = true; return; }
+  var g = PGRP[ptGroup(t)];
+  el.innerHTML = '<b style="background:' + g[2] + '">' + t + '</b><span><small style="color:' + g[2] + '">' + L(g[0] + ' · 16-type personality (MBTI-style)', g[1] + ' · 16タイプ（MBTI）で見ると') + '</small>' + L(PTD[t][0], PTD[t][1]) + '</span>';
+  el.hidden = false;
+}
+/*type-end*/
 
 /* ---------- reading card ---------- */
 function renderMansion(idx, mode){
@@ -1485,6 +1523,7 @@ function renderMansion(idx, mode){
   $('rArch').textContent = L(m[3], j[0]);
   $('rTag').textContent = L(m[4], j[1]);
   $('rKw').innerHTML = L(m[5], j[2]).map(function(k){ return '<li class="chip">' + k + '</li>'; }).join('');
+  renderType(idx);
   $('rTraits').innerHTML = m[11].map(function(v, i){
     var dots = ''; for (var k = 1; k <= 5; k++) dots += '<i' + (k <= v ? ' class="on"' : '') + '></i>';
     return '<div class="trait"><span>' + L(TRAITS[i][0], TRAITS[i][1]) + '</span><span class="dots" role="img" aria-label="' + L(v + ' of 5', '5段階中' + v) + '">' + dots + '</span></div>';
