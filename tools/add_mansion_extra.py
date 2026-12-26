@@ -29,7 +29,7 @@ for slug, (marriage, money, luck) in EXTRA.items():
 
     faq = [
         (f"What is the {full} in Shukuyō?",
-         f"The {full} ({kj}, {romaji}) is one of the 27 lunar mansions of Shukuyō, Japan's moon astrology. Moonbond calls it {arch}: {tag}"),
+         f"The {full} ({kj}, {romaji}) is one of the 27 lunar mansions of Shukuyō (also written Sukuyo), Japan's moon astrology. Moonbond calls it {arch}: {tag}"),
         (f"What is the {full} like in love?", love),
         (f"Which mansions are the best match for {short}?",
          f"In Shukuyō the luckiest bond is Prosperity & Kinship. For {short}, that means {best}."),
@@ -64,7 +64,7 @@ for slug, (marriage, money, luck) in EXTRA.items():
         s = s.replace('</style>', CSS + '</style>', 1)
     # タイトルと説明文
     s = re.sub(r'<title>[^<]*</title>', f'<title>{esc(full)} ({kj}) in Shukuyō: Personality, Love, Marriage, Money &amp; Compatibility | Moonbond</title>', s)
-    desc = f'{full} ({kj}), "{arch}" in Japanese moon astrology. {tag} See its personality, love and marriage, money, career, lucky habits and how it matches the other 26 mansions.'
+    desc = f'{full} ({kj}), "{arch}" in Shukuyō (Sukuyo), Japanese moon astrology. {tag} See its personality, love and marriage, money, career, lucky habits and how it matches the other 26 mansions.'
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s)
     s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s)
     # 構造化データに FAQPage を足す
