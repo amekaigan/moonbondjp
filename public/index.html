@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is Shukuyō astrology?","acceptedAnswer":{"@type":"Answer","text":"Shukuyō (宿曜), also written Sukuyō, is a Japanese form of astrology built on 27 lunar mansions. Its source text reached Japan from Tang China in the 9th century, and tradition credits the monk Kūkai with bringing it in 806."}},
+{"@type":"Question","name":"What is Shukuyō astrology?","acceptedAnswer":{"@type":"Answer","text":"Shukuyō (宿曜), also written Sukuyō or Sukuyo, is a Japanese form of astrology built on 27 lunar mansions. Its source text reached Japan from Tang China in the 9th century, and tradition credits the monk Kūkai with bringing it in 806."}},
 {"@type":"Question","name":"How is a Japanese moon sign different from a Western moon sign?","acceptedAnswer":{"@type":"Answer","text":"A Western moon sign places the Moon in one of 12 zodiac signs at your exact birth time. Shukuyō divides the Moon's path into 27 mansions and reads yours from your birthday on the old Japanese lunisolar calendar, so no birth time is needed."}},
 {"@type":"Question","name":"What is Shukuyō best at?","acceptedAnswer":{"@type":"Answer","text":"Relationships. The system sorts any two mansions into six kinds of bond, which is why it is widely used in Japan for love, friendship and work matches."}}
 ]}
@@ -317,6 +317,13 @@ html[lang="ja"] .part{letter-spacing:.02em;font-size:14.5px}
 .tile b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
 .tile span{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
 .tile[aria-pressed="true"]{outline:3px solid var(--kin);outline-offset:2px}
+.guides{margin-top:26px}
+.guides h3{font-size:19px;margin-bottom:4px}
+.guides-k{color:var(--mist);font-size:14.5px;margin:12px 0 8px}
+.guides-l{display:flex;flex-wrap:wrap;gap:8px}
+.guides-l a{color:inherit;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.3;padding:9px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px}
+.guides-l a span{font-family:var(--display);color:var(--kin);margin-right:3px}
+.guides-l a:hover{border-color:var(--kin)}
 
 .tiers{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
 .tier{background:var(--night-2);border:1px solid var(--hair);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -700,6 +707,13 @@ document.documentElement.setAttribute('data-hero',v);})();
     <div class="sec-head"><h2 data-i="allH">All 27 mansions</h2><span class="jp" lang="ja">二十七宿</span></div>
     <p class="sec-sub" data-i="allSub">Tap any mansion to read its character. Each tile is shown in its kimono color.</p>
     <div class="grid27" id="grid27"></div>
+    <nav class="guides" aria-labelledby="guidesH">
+      <h3 id="guidesH" data-i="gdH">Read the full guides</h3>
+      <p class="guides-k" data-i="gdM">The 27 mansions: love, marriage, money and matches</p>
+      <div class="guides-l" lang="en"><a href="/mansions/pleiades/"><span lang="ja">昴</span> Pleiades</a><a href="/mansions/net/"><span lang="ja">畢</span> Net</a><a href="/mansions/beak/"><span lang="ja">觜</span> Beak</a><a href="/mansions/three-stars/"><span lang="ja">参</span> Three Stars</a><a href="/mansions/well/"><span lang="ja">井</span> Well</a><a href="/mansions/spirit/"><span lang="ja">鬼</span> Spirit</a><a href="/mansions/willow/"><span lang="ja">柳</span> Willow</a><a href="/mansions/star/"><span lang="ja">星</span> Star</a><a href="/mansions/drawn-bow/"><span lang="ja">張</span> Drawn Bow</a><a href="/mansions/wings/"><span lang="ja">翼</span> Wings</a><a href="/mansions/chariot/"><span lang="ja">軫</span> Chariot</a><a href="/mansions/horn/"><span lang="ja">角</span> Horn</a><a href="/mansions/neck/"><span lang="ja">亢</span> Neck</a><a href="/mansions/root/"><span lang="ja">氐</span> Root</a><a href="/mansions/chamber/"><span lang="ja">房</span> Chamber</a><a href="/mansions/heart/"><span lang="ja">心</span> Heart</a><a href="/mansions/tail/"><span lang="ja">尾</span> Tail</a><a href="/mansions/winnowing-basket/"><span lang="ja">箕</span> Winnowing Basket</a><a href="/mansions/dipper/"><span lang="ja">斗</span> Dipper</a><a href="/mansions/maiden/"><span lang="ja">女</span> Maiden</a><a href="/mansions/void/"><span lang="ja">虚</span> Void</a><a href="/mansions/rooftop/"><span lang="ja">危</span> Rooftop</a><a href="/mansions/hall/"><span lang="ja">室</span> Hall</a><a href="/mansions/wall/"><span lang="ja">壁</span> Wall</a><a href="/mansions/stride/"><span lang="ja">奎</span> Stride</a><a href="/mansions/bond/"><span lang="ja">婁</span> Bond</a><a href="/mansions/granary/"><span lang="ja">胃</span> Granary</a></div>
+      <p class="guides-k" data-i="gdB">The 6 bonds between two people</p>
+      <div class="guides-l" lang="en"><a href="/bonds/prosperity-kinship/"><span lang="ja">栄親</span> Prosperity &amp; Kinship</a><a href="/bonds/friendship-waning/"><span lang="ja">友衰</span> Friendship &amp; Waning</a><a href="/bonds/comfort-disruption/"><span lang="ja">安壊</span> Comfort &amp; Disruption</a><a href="/bonds/risk-achievement/"><span lang="ja">危成</span> Risk &amp; Achievement</a><a href="/bonds/karmic-thread/"><span lang="ja">業胎</span> Karmic Thread</a><a href="/bonds/mirror/"><span lang="ja">命</span> Mirror</a></div>
+    </nav>
   </div>
 </section>
 
@@ -750,7 +764,7 @@ document.documentElement.setAttribute('data-hero',v);})();
       <div class="fact"><b>6</b><span data-i="f3">kinds of bond between any two people</span></div>
     </div>
     <div class="faq">
-      <div><h3 data-i="q1">What is Shukuyō astrology?</h3><p data-i="a1">Shukuyō (<span lang="ja">宿曜</span>), also written Sukuyō, is a Japanese form of astrology built on 27 lunar mansions. Its source text reached Japan from Tang China in the 9th century.</p></div>
+      <div><h3 data-i="q1">What is Shukuyō astrology?</h3><p data-i="a1">Shukuyō (<span lang="ja">宿曜</span>), also written Sukuyō or Sukuyo, is a Japanese form of astrology built on 27 lunar mansions. Its source text reached Japan from Tang China in the 9th century.</p></div>
       <div><h3 data-i="q2">How is it different from a Western moon sign?</h3><p data-i="a2">A Western moon sign places the Moon in one of 12 zodiac signs at your exact birth time. Shukuyō divides the Moon's path into 27 mansions and reads yours from your birthday on the old Japanese lunisolar calendar, so no birth time is needed.</p></div>
       <div><h3 data-i="q3">What is it best at?</h3><p data-i="a3">Relationships. The system sorts any two mansions into six kinds of bond, which is why it is widely used in Japan for love, friendship and work matches.</p></div>
       <div><h3 data-i="q4">Is this a prediction?</h3><p data-i="a4">No. It does not tell the future. Enjoy it as a living Japanese tradition, and as a way to look again at yourself and the people you love.</p></div>
@@ -1017,6 +1031,7 @@ var JA = {
   omiH:'今日のおみくじ',
   omiSub:'今日の運勢を、1日1回引けます。',
   allH:'二十七宿の一覧', allSub:'気になる宿をタップすると、性格が読めます。色は、その宿の着物の色です。',
+  gdH:'くわしい解説ページ（英語）', gdM:'27の宿：恋愛・結婚・お金・相性', gdB:'二人の間にある6つの縁',
   edH:'もっと詳しく知りたい方へ', edSub:'知りたい深さに合わせて選べます。',
   t1name:'無料診断', t1chip:'いま読んだ内容', t1a:'二人の相性と、お互いの見え方', t1b:'二人はこんな人', t1c:'二人に起きやすいこと', t1d:'シェア用の画像',
   t2name:'くわしい相性鑑定', t2chip:'おすすめ', t2a:'この関係が、今の形になった理由', t2b:'二人がぶつかる場所と、本当の理由', t2c:'相手が口にしない本音', t2d:'恋愛・結婚・日常、それぞれの相性', t2e:'長続きさせる3つのコツ', t2btn:'くわしい鑑定を読む',
