@@ -1,0 +1,30 @@
+# 本番に保存されたら、変わったページを IndexNow（Bing など）に知らせる（2026年12月27日追加。ほかのサイトと同じ仕組み）
+# Cloudflare の公開が終わるのを待ってから送る
+name: 更新したページを検索エンジンに知らせる
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: 公開を待つ
+        run: sleep 150
+      - name: 本番の最新を取り込む
+        run: git fetch --depth=50 origin main
+      - name: IndexNow に知らせる
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python3 .github/scripts/indexnow.py --all; else python3 .github/scripts/indexnow.py "${{ github.event.before }}" "$(git rev-parse origin/main)"; fi
