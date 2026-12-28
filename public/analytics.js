@@ -13,7 +13,9 @@
   var hero = document.documentElement.getAttribute('data-hero');
   if (hero) gtag('set', 'user_properties', { hero_variant: hero });
   /* Never send the query string: /full/?a=..&b=.. carries birthdays. */
-  gtag('config', GA_ID, { page_location: location.origin + location.pathname, page_referrer: document.referrer ? document.referrer.split('?')[0] : '' });
+  /* 流入元の目印（utm_*）だけは残す。Pinterestなどからの訪問をGA4で数えるため */
+  var utm = (location.search.match(/[?&]utm_[a-z]+=[^&]*/g) || []).map(function (p) { return p.slice(1); }).join('&');
+  gtag('config', GA_ID, { page_location: location.origin + location.pathname + (utm ? '?' + utm : ''), page_referrer: document.referrer ? document.referrer.split('?')[0] : '' });
   var isFull = /^\/full\/?/.test(location.pathname);
   window.mbTrack = function (name, params) { try { params = params || {}; if (hero && !params.hero) params.hero = hero; gtag('event', name, params); } catch (e) {} };
   if (hero) mbTrack('hero_view', { hero: hero });
