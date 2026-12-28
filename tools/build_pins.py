@@ -136,7 +136,7 @@ def char_pin(c):
 
 # ---------- 相性（バレンタイン）のピン ----------
 BONDS = [
-    ("prosperity-kinship", "Prosperity & Kinship", "栄親", "Shukuyō's luckiest bond.", "One brings the luck. The other makes it feel like home."),
+    ("prosperity-kinship", "Prosperity & Kinship", "栄親", "Shukuyo's luckiest bond.", "One brings the luck. The other makes it feel like home."),
     ("karmic-thread", "Karmic Thread", "業胎", "A bond tied to a past life.", "One gives without keeping count. The other receives without knowing why."),
     ("mirror", "Mirror", "命", "Same mansion, same heart.", "You get each other without words — and that's where it gets hard."),
     ("risk-achievement", "Risk & Achievement", "危成", "You don't think alike.", "And that's the point. One gets sharper, the other keeps getting surprised."),
@@ -202,19 +202,19 @@ def main():
         img, en, kanji = char_pin(c)
         fn = f"char-{c['slug']}.jpg"; img.save(os.path.join(OUT, fn), quality=86)
         traits = ", ".join(t[0].lower() for t in c["traits"])
-        desc = (f"Born under the {en} Mansion ({kanji}) in Shukuyō, Japanese moon astrology? "
+        desc = (f"Born under the {en} Mansion ({kanji}) in Shukuyo, Japanese moon astrology? "
                 f"Meet {c['name'][0]}: {traits}. Her companion is {c['spirit'][0]}, {c['spirit'][2]}. "
                 f"Your birthday decides which of the 27 lunar mansions is yours. Find your moon girl free — no sign-up.")
-        rows.append(dict(kind="char", Title=f"{en} Mansion ({kanji}) — Meet {c['name'][0]} | Japanese Moon Astrology"[:100],
+        rows.append(dict(kind="char", Title=f"{en} Mansion ({kanji}) — Meet {c['name'][0]} | Shukuyo Japanese Moon Sign"[:100],
                          file=fn, board="27 Moon Girls · Japanese Astrology", Description=desc[:500],
                          Link=utm(f"/mansions/{c['slug']}/", "moon_girls", c["slug"]),
                          Keywords=f"japanese astrology, moon sign, 27 lunar mansions, shukuyo, {en.lower()} mansion, anime girl, kimono art, personality"))
 
     for i, b in enumerate(BONDS):
         img = bond_pin(i, b); fn = f"bond-{b[0]}.jpg"; img.save(os.path.join(OUT, fn), quality=86)
-        desc = (f"{b[1]} ({b[2]}) is one of the 6 compatibility bonds in Shukuyō, Japanese moon astrology. "
+        desc = (f"{b[1]} ({b[2]}) is one of the 6 compatibility bonds in Shukuyo, Japanese moon astrology. "
                 f"{b[3]} {b[4]} Enter two birthdays to see which bond you two share — free, no sign-up. A sweet Valentine's idea for couples.")
-        rows.append(dict(kind="bond", Title=f"{b[1]} ({b[2]}) — Japanese Moon Compatibility for Couples"[:100],
+        rows.append(dict(kind="bond", Title=f"{b[1]} ({b[2]}) — Shukuyo Compatibility for Couples"[:100],
                          file=fn, board="Love Compatibility · Japanese Moon Signs", Description=desc[:500],
                          Link=utm(f"/bonds/{b[0]}/", "valentine", b[0]),
                          Keywords="love compatibility, japanese astrology, valentines day, couple quiz, moon sign compatibility, zodiac compatibility, shukuyo"))
@@ -222,8 +222,8 @@ def main():
     for s in SPECIAL:
         img = special_pin(s); fn = s["file"] + ".jpg"; img.save(os.path.join(OUT, fn), quality=86)
         desc = (f"{s['head']} — {s['sub']}. {' '.join(s['lines'])} "
-                "Moonbond reads Shukuyō, the moon astrology Kūkai brought to Japan in 806. Free, no sign-up.")
-        rows.append(dict(kind="special", Title=f"{s['head']} — Japanese Moon Astrology for Couples"[:100],
+                "Moonbond reads Shukuyo, the moon astrology Kūkai brought to Japan in 806. Free, no sign-up.")
+        rows.append(dict(kind="special", Title=f"{s['head']} — Shukuyo, Japanese Moon Astrology"[:100],
                          file=fn, board="Love Compatibility · Japanese Moon Signs", Description=desc[:500],
                          Link=utm(s["link"], s["camp"], s["file"]),
                          Keywords="valentines day, couple quiz, love compatibility, japanese astrology, moon sign, birthday compatibility"))
@@ -235,13 +235,17 @@ def main():
     while chars or love:
         if love: order.append(love.pop(0))
         if chars: order.append(chars.pop(0))
-    with open(CSV_OUT, "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"])
-        for k, r in enumerate(order):
-            day = start + datetime.timedelta(days=k // 2)
-            when = f"{day.isoformat()}T{'00' if k % 2 == 0 else '12'}:00:00"
-            w.writerow([r["Title"], f"{SITE}/pins/{r['file']}", r["board"], "", r["Description"], r["Link"], when, r["Keywords"]])
+    head = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"]
+    out = []
+    for k, r in enumerate(order):
+        day = start + datetime.timedelta(days=k // 2)
+        when = f"{day.isoformat()}T{'00' if k % 2 == 0 else '12'}:00:00"
+        out.append([r["Title"], f"{SITE}/pins/{r['file']}", r["board"], "", r["Description"], r["Link"], when, r["Keywords"]])
+    # 全部入りと、10本ずつに分けたもの（Pinterestの予約は同時に10本までのため）
+    files = [(CSV_OUT, out)] + [(CSV_OUT.replace(".csv", f"-{i // 10 + 1}.csv"), out[i:i + 10]) for i in range(0, len(out), 10)]
+    for path, part in files:
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh); w.writerow(head); w.writerows(part)
     print(len(order), "pins ->", OUT, CSV_OUT)
 
 if __name__ == "__main__":
